@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+         width="120"
+         alt="AI Career Mentor Logo">
+<div class="profile">
+<h2>Student Profile</h2>
+<hr>
+<p><b>Name :</b> {{ user[1] }}</p>
+<p><b>Email :</b> {{ user[2] }}</p>
+<br><br>
+<a href="/change_password">
+    <button>Change Password</button>
+</a>
+<br><br>
+<a href="/dashboard">
+<button>Back to Dashboard</button>
+</a>
+<a href="/edit_profile">
+    <button>Edit Profile</button>
+</a>
+<br><br>
+<a href="/delete_account"
+    onclick="return confirm('Are you sure you want to delete your account?')">
+            <button class="delete-btn">
+        Delete Account
+    </button>
+</a>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

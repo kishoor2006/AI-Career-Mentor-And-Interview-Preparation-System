@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Result</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<h1>AI Career Mentor</h1>
+<div class="card">
+    <h2>✅ Resume Uploaded Successfully</h2>
+    <p><b>File Name :</b> {{ filename }}</p>
+    <hr>
+    <h3>Skills Found</h3>
+    {% if skills %}
+        <ul>
+        {% for skill in skills %}
+            <li>{{ skill }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No Skills Found</p>
+    {% endif %}
+    <hr>
+    <h3>Detected Job Role</h3>
+    <p>{{ job_role }}</p>
+    <hr>
+    <h3>ATS Resume Score</h3>
+    <h2>{{ ats_score }}%</h2>
+    <p><b>Status :</b> {{ ats_status }}</p>
+    <hr>
+    <h3>Interview Readiness</h3>
+    <p>{{ readiness }}</p>
+    <hr>
+    <h3>Strengths</h3>
+    <ul>
+    {% for strength in strengths %}
+        <li>{{ strength }}</li>
+    {% endfor %}
+    </ul>
+    <hr>
+    <h3>Resume Suggestions</h3>
+    <ul>
+    {% for suggestion in suggestions %}
+        <li>{{ suggestion }}</li>
+    {% endfor %}
+    </ul>
+    <hr>
+    <h3>Resume Section Analysis</h3>
+    <table>
+        <tr>
+            <th>Section</th>
+            <th>Status</th>
+        </tr>
+        {% for section, status in sections.items() %}
+        <tr>
+            <td>{{ section }}</td>
+            <td>{{ status }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <hr>
+    <h3>Interview Questions</h3>
+    <ol>
+    {% for question in questions %}
+        <li>{{ question }}</li>
+    {% endfor %}
+    </ol>
+    <hr>
+    <h3>Resume Content</h3>
+    <pre>{{ text }}</pre>
+    <br>
+    <a href="{{ url_for('interview') }}">
+        <button>Start Interview</button>
+    </a>
+    <a href="{{ url_for('dashboard') }}">
+        <button>Back to Dashboard</button>
+    </a>
+</div>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

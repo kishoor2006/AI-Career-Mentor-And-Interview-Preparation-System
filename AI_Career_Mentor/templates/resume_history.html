@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume History</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<img src="{{ url_for('static', filename='images/logo.png') }}"
+     width="120"
+     alt="AI Career Mentor Logo">
+<h2>Resume History</h2>
+<form method="GET" action="/resume_history">
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Resume..."
+        value="{{ search }}"
+    >
+    <button type="submit">
+        Search
+    </button>
+</form>
+<br>
+<div class="card">
+<table>
+    <tr>
+        <th>ID</th>
+        <th>File Name</th>
+        <th>Job Role</th>
+        <th>ATS Score</th>
+        <th>Action</th>
+    </tr>
+    {% for resume in resumes %}
+    <tr>
+        <td>{{ loop.index }}</td>
+        <td>{{ resume[1] }}</td>
+        <td>{{ resume[2] }}</td>
+        <td>{{ resume[3] }}</td>
+        <td>
+            <a href="/download_resume/{{ resume[1] }}">
+                <button class="action-btn">Download</button>
+            </a>
+            <a href="/delete_resume/{{ resume[0] }}"
+               onclick="return confirm('Delete this resume?')">
+                <button class="delete-btn action-btn">Delete</button>
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+<br>
+<a href="/resume">
+    <button>Upload New Resume</button>
+</a>
+<a href="/dashboard">
+    <button>Back to Dashboard</button>
+</a>
+</div>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

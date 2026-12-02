@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Server Error</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<img src="{{ url_for('static', filename='images/logo.png') }}"
+     width="120">
+<h1>500</h1>
+<h2>Internal Server Error</h2>
+<p style="text-align:center;">
+    Something went wrong.<br>
+    Please try again later.
+</p>
+<center>
+<a href="/">
+    <button>Go Home</button>
+</a>
+</center>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

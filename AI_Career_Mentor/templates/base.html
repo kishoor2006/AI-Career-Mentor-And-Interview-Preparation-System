@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Career Mentor{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('home') }}" class="navbar-brand">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="AI Career Mentor Logo">
+            <span class="brand-text">AI Career Mentor</span>
+        </a>
+        <ul class="nav-links">
+            {% if session.get('user') %}
+                <li><a href="{{ url_for('dashboard') }}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('resume') }}"><i class="fa-solid fa-file-invoice"></i> Resume ATS</a></li>
+                <li><a href="{{ url_for('interview') }}"><i class="fa-solid fa-comments"></i> AI Interview</a></li>
+                <li><a href="{{ url_for('career_roadmap') }}"><i class="fa-solid fa-map-location-dot"></i> Roadmap</a></li>
+                <li><a href="{{ url_for('interview_tips') }}"><i class="fa-solid fa-lightbulb"></i> Tips</a></li>
+                <li><a href="{{ url_for('profile') }}"><i class="fa-solid fa-user-gear"></i> Profile</a></li>
+                <li class="user-badge">
+                    <span class="status-dot"></span> {{ session.get('user') }}
+                </li>
+                <li><a href="{{ url_for('logout') }}" class="btn btn-sm btn-danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('register') }}" class="nav-btn">Get Started</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p>&copy; 2026 AI Career Mentor. All rights reserved. | Empowered by Advanced AI Technology</p>
+    </footer>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

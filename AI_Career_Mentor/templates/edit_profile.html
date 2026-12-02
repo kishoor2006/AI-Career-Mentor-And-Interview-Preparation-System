@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Profile</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+<h2>Edit Profile</h2>
+<form method="POST">
+    Name:<br>
+    <input type="text" name="name" value="{{ user[0] }}"><br><br>
+    Email:<br>
+    <input type="email" name="email" value="{{ user[1] }}"><br><br>
+
+    <button type="submit">Update Profile</button>
+</form>
+<br>
+<a href="/profile">
+    <button>Back</button>
+</a>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

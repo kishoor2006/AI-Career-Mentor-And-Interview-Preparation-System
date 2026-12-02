@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Answer Evaluation</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>Answer Evaluation</h2>
+<p><b>Your Answer:</b></p>
+<p>{{ answer }}</p>
+<h3>Keywords Found</h3>
+<ul>
+{% for k in found_keywords %}
+<li>{{ k }}</li>
+{% endfor %}
+</ul>
+<h3>Score : {{ score }}/100</h3>
+<h3>Feedback : {{ feedback }}</h3>
+<br>
+<a href="/interview_history">
+<button>View Interview History</button>
+</a>
+</div>
+<footer>
+<p><b>AI Career Mentor</b></p>
+<p>Developed by BCA Student</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

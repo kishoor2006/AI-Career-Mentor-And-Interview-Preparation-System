@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" 
+        href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+     width="120">
+<h1>📊 AI Career Mentor Dashboard</h1>
+<div class="welcome-card">
+    <h2>👋 Welcome Back, {{ user }}!</h2>
+    <p>📅 Today : {{ today }}</p>
+    <p>
+        Welcome to AI Career Mentor &
+        Interview Preparation System
+    </p>
+</div>
+<div style="text-align:center; margin-top:30px;">
+    <a href="/interview_tips">
+        <button>💡 Interview Tips</button>
+    </a>
+    <a href="/career_roadmap">
+        <button>🗺 Career Roadmap</button>
+    </a>
+</div>
+<div class="progress-card">
+    <h2>Progress Report</h2>
+    <p>Resume Completion</p>
+    <div class="progress-bar">
+        <progress value="{{ resume_progress }}" max="100"></progress>
+    </div>
+    <h3>{{ resume_progress }}%</h3>
+    <br>
+    <p>Interview Readiness</p>
+    <div class="progress-bar">
+        <progress value="{{ interview_progress }}" max="100"></progress>
+    </div>
+    <h3>{{ interview_progress }}%</h3>
+</div>
+<h3>Welcome {{ user }}</h3>
+<div class="card-container">
+    <div class="dashboard-card">
+        <h3>Total Resumes</h3>
+        <h2>{{ total_resumes }}</h2>
+    </div>
+    <div class="dashboard-card">
+        <h3>Total Interviews</h3>
+        <h2>{{ total_interviews }}</h2>
+    </div>
+    <div class="dashboard-card">
+        <h3>Average ATS Score</h3>
+        <h2>{{ avg_ats }}%</h2>
+    </div>
+    <div class="dashboard-card">
+        <h3>Interview Score</h3>
+        <h2>{{ avg_score }}%</h2>
+    </div>
+    <div class="dashboard-card">
+        <h3>Highest ATS</h3>
+        <h2>{{ highest_ats }}%</h2>
+    </div>
+    <div class="dashboard-card">
+        <h3>Best Interview</h3>
+        <h2>{{ best_score }}%</h2>
+    </div>
+</div>
+<div class="menu">
+    <a href="/resume"><button>Upload Resume</button></a>
+    <a href="/resume_history"><button>Resume History</button></a>
+    <a href="/interview_history"><button>Interview History</button></a>
+    <a href="/profile"><button>My Profile</button></a>
+    <a href="/download_report"><button>Download PDF Report</button></a>
+    <a href="/about"><button>About Us</button></a>
+    <a href="/contact"><button>Contact Us</button></a>
+    <a href="/logout"><button>Logout</button></a>
+    <a href="/download_certificate"><button>🏆 Download Certificate</button></a>
+</div>
+<br><br>
+<h2>Dashboard Analytics</h2>
+<canvas id="myChart" width="500" height="250"></canvas>
+<br><br>
+<h2>Performance Overview</h2>
+<canvas id="pieChart" width="300" height="300"></canvas>
+<script>
+const ctx = document.getElementById('myChart');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Resumes', 'Interviews', 'ATS Score', 'Interview Score'],
+        datasets: [{
+            label: 'Dashboard Report',
+            data: [
+                {{ total_resumes }},
+                {{ total_interviews }},
+                {{ avg_ats }},
+                {{ avg_score }}
+            ],
+            borderWidth: 1
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+<script>
+const pie = document.getElementById('pieChart');
+new Chart(pie, {
+    type: 'pie',
+    data: {
+        labels: ['ATS Score', 'Interview Score'],
+        datasets: [{
+            data: [
+                {{ avg_ats }},
+                {{ avg_score }}
+            ],
+            backgroundColor: [
+                '#4CAF50',
+                '#2196F3'
+            ]
+        }]
+    },
+    options: {
+        responsive: true
+    }   
+});
+</script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

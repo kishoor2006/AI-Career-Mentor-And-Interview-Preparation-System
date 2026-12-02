@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>AI Career Mentor</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        /* Main Landing Page */
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            font-family: Arial, sans-serif;
+
+            background: linear-gradient(
+                135deg,
+                #eef4ff,
+                #ffffff,
+                #eef4ff
+            );
+
+            overflow: hidden;
+        }
+
+
+        /* Complete Content */
+        .landing-container {
+            width: 100%;
+            max-width: 900px;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        /* Robot */
+        .robot {
+            width: 120px;
+
+            margin-bottom: 25px;
+
+            animation: robotFloat 3s ease-in-out infinite;
+
+            filter: drop-shadow(
+                0 8px 15px rgba(0, 0, 0, 0.15)
+            );
+        }
+
+
+        /* Robot Animation */
+        @keyframes robotFloat {
+
+            0% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+
+            100% {
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* Logo */
+        .logo {
+            width: 150px;
+
+            margin-bottom: 28px;
+
+            animation: logoAppear 1.2s ease-out;
+        }
+
+
+        /* Logo Animation */
+        @keyframes logoAppear {
+
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+        }
+
+
+        /* Main Title */
+        .hero-title {
+
+            margin: 0;
+
+            font-size: 42px;
+
+            font-weight: bold;
+
+            color: #2448b8;
+
+            animation: titleAppear 1.2s ease-out;
+        }
+
+
+        /* Title Animation */
+        @keyframes titleAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* Subtitle */
+        .hero-subtitle {
+
+            margin-top: 10px;
+
+            margin-bottom: 35px;
+
+            font-size: 23px;
+
+            font-weight: normal;
+
+            color: #444;
+
+            animation: subtitleAppear 1.4s ease-out;
+        }
+
+
+        @keyframes subtitleAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* Button Area */
+        .landing-buttons {
+
+            animation: buttonAppear 1.6s ease-out;
+        }
+
+
+        @keyframes buttonAppear {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* Get Started Button */
+        .landing-buttons button {
+
+            border: none;
+
+            padding: 15px 32px;
+
+            border-radius: 30px;
+
+            background: #2448b8;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px rgba(36, 72, 184, 0.25);
+
+            transition:
+                transform 0.3s ease,
+                box-shadow 0.3s ease;
+        }
+
+
+        /* Button Hover Animation */
+        .landing-buttons button:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 25px rgba(36, 72, 184, 0.35);
+        }
+
+
+        /* Mobile View */
+        @media (max-width: 600px) {
+
+            .robot {
+                width: 100px;
+            }
+
+            .logo {
+                width: 130px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .hero-subtitle {
+                font-size: 19px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="landing-container">
+
+
+        <!-- Animated Robot -->
+        <img
+            class="robot"
+            src="{{ url_for('static', filename='images/robot.png') }}"
+            alt="AI Robot"
+        >
+
+
+        <!-- Logo -->
+        <img
+            class="logo"
+            src="{{ url_for('static', filename='images/logo.png') }}"
+            alt="AI Career Mentor Logo"
+        >
+
+
+        <!-- Title -->
+        <h1 class="hero-title">
+            🤖 AI Career Mentor
+        </h1>
+
+
+        <!-- Subtitle -->
+        <h2 class="hero-subtitle">
+            Interview Preparation System
+        </h2>
+
+
+        <!-- Button -->
+        <div class="landing-buttons">
+
+            <a href="/welcome">
+
+                <button>
+                    🚀 Get Started
+                </button>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>

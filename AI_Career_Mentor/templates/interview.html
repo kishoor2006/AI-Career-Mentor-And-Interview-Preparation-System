@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+<h2>Interview Question</h2>
+{% if questions %}
+<ol>
+    {% for question in questions %}
+        <li>{{ question }}</li>
+    {% endfor %}
+</ol>
+{% else %}
+<p>No interview questions found.</p>
+{% endif %}
+<form method="POST">
+    <label><b>Select the Question you are answering:</b></label>
+    <br><br>
+    <select name="question" required>
+        {% for question in questions %}
+            <option value="{{ question }}">
+                {{ question }}
+            </option>
+        {% endfor %}
+    </select>
+    <br><br>
+    <label><b>Your Answer:</b></label>
+    <br><br>
+    <textarea
+        name="answer"
+        rows="6"
+        cols="60"
+        required>
+    </textarea>
+    <br><br>
+    <button type="submit">
+        Submit Answer
+    </button>
+</form>
+</div>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>

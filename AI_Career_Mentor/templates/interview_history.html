@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interview History</title>
+    <meta name="viewport" 
+        content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .logo{
+            display: block;
+            margin: 20px auto;
+            width: 120px;
+        }
+        .score{
+            text-align:center;
+            font-weight:bold;
+        }
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+        }
+        h2{
+            text-align:center;
+            color:blue;
+        }
+        table{
+            width:95%;
+            margin:auto;
+            border-collapse:collapse;
+            background:white;
+        }
+        th{
+            background:#1E40AF;
+            color:white;
+            padding:12px;
+        }
+        td{
+            border:1px solid #ccc;
+            padding:10px;
+            vertical-align:top;
+        }
+        tr:nth-child(even){
+            background:#f8f8f8;
+        }
+        .question{
+            width:25%;
+        }
+        .answer{
+            width:45%;
+        }
+        .score{
+            width:10%;
+            text-align:center;
+        }
+        .feedback{
+            width:20%;
+            text-align:center;
+        }
+        button{
+            padding:10px 20px;
+            background:blue;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+    <img src="{{ url_for('static', filename='images/logo.png') }}"
+     alt="AI Career Mentor Logo"
+     class="logo">
+<h2>Interview History</h2>
+<table>
+<tr>
+    <th>ID</th>
+    <th class="question">Question</th>
+    <th class="answer">Answer</th>
+    <th class="score">Score</th>
+    <th class="feedback">Feedback</th>
+</tr>
+{% for row in interviews %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ row[1] }}</td>
+<td>{{ row[2] }}</td>
+<td class="score">{{ row[3] }}</td>
+<td class="feedback" style="color:green;">
+    <b>{{ row[4] }}</b>
+</td>
+</tr>
+{% endfor %}
+</table>
+<br>
+<div style="text-align:center; margin-top:20px;">
+    <a href="/dashboard">
+        <button>⬅ Back to Dashboard</button>
+    </a>
+</div>
+<footer>
+    <p><b>AI Career Mentor</b></p>
+    <p>Developed by BCA Student</p>
+    <p>© 2026 All Rights Reserved</p>
+</footer>
+</body>
+</html>
