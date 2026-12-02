@@ -8,7 +8,9 @@ from flask_mail import Mail, Message
 import sqlite3
 import os
 import time
+from init_db import init_db
 app = Flask(__name__)
+init_db()
 app.secret_key = "careermentor"
 app.config['MAIL_SERVER'] = 'smtp.gmail.com'
 app.config['MAIL_PORT'] = 587
